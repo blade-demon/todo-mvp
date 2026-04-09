@@ -1,4 +1,8 @@
 /Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/config/CorsConfig.java
+/Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/dto/ErrorResponse.java
+/Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/dto/ApiResponse.java
 /Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/entity/Todo.java
 /Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/TodoApplication.java
 /Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/repository/TodoRepository.java
+/Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/exception/GlobalExceptionHandler.java
+/Users/xuziwei/Desktop/ToDoList/.worktrees/todo-list-mvp/todo-backend/src/main/java/com/example/todo/exception/TodoNotFoundException.java

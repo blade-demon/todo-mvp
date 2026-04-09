@@ -1,464 +1,244 @@
 # Todo List MVP
 
----
+一个使用 **OpenSpec + Superpowers** 工作流在 OpenCode 中驱动开发的全栈 Todo List 应用。
 
-## Session Summary (2026-04-10) - Current
-
-**Session ID:** `ses_current`  
-**Date:** 2026-04-10  
-**Status:** 🟡 In Progress
-
-### Session Goal
-
-为 Todo List MVP 项目生成完整的实现计划文档。
-
-### Actions Performed
-
-1. **确认 OpenSpec 变更状态**
-   - 运行 `openspec list` 和 `openspec status --change todo-list-mvp`
-   - 确认 `openspec/changes/todo-list-mvp/` 下已有完整文档（proposal, design, specs, tasks）
-   - 注：原 `openspec/changes/todo-list/` 变更已废弃，新变更名为 `todo-list-mvp`
-
-2. **加载 brainstorming skill 进行设计验证**
-   - 加载 `brainstorming` skill
-   - 基于 OpenSpec 文档进行深度设计验证
-   - 用户逐项确认 7 个设计决策
-
-3. **设计验证完成 - 7 项决策确认**
-
-   | # | 问题 | 选择 |
-   |---|------|------|
-   | 1 | API 成功响应格式 | `{"success": true, "data": {...}}` |
-   | 2 | API 错误响应格式 | `{"success": false, "error": {"code": "...", "message": "..."}}` |
-   | 3 | 编辑交互模式 | Modal 弹窗 |
-   | 4 | 新建交互方式 | Modal 弹窗（与编辑共用） |
-   | 5 | Loading/Error 处理 | Spinner + Toast |
-   | 6 | 日期显示格式 | 相对时间（"5分钟前"） |
-   | 7 | 样式方案 | 纯 CSS / CSS Modules |
-
-4. **更新 OpenSpec 文档**
-   - 更新 `specs/todo-api/spec.md` — 添加统一响应格式规范
-   - 更新 `specs/todo-frontend/spec.md` — 添加 Loading/Toast/Modal 规范
-   - 更新 `design.md` — 新增第 7-11 条设计决策
-
-5. **创建 superpowers 设计文档**
-   - 创建 `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md`
-   - 内容：技术栈、后端设计、API 端点、前端设计、UI/UX、任务清单
-   - 提交至 git: `0ad94ab docs: add todo-list-mvp design spec`
-
-6. **加载 writing-plans skill**
-   - 用户要求创建实施计划
-   - 创建 `docs/superpowers/plans/` 目录
-   - 准备写入 plan 文件时被用户中断
-
-### Project Status
-
-| Component | Status |
-|-----------|--------|
-| OpenSpec Change (`todo-list-mvp`) | ✅ Complete |
-| Design Docs | ✅ Complete |
-| Specs (API + Frontend) | ✅ Updated with 7 decisions |
-| Tasks List | ✅ Complete |
-| superpowers Design Doc | ✅ Created & Committed |
-| Implementation Plan | 🟡 In Progress |
-| Implementation | ❌ Not Started |
-
-### Design Decisions Confirmed (7 items)
-
-1. **统一 API 成功响应**: `{ "success": true, "data": {...} }`
-2. **统一 API 错误响应**: `{ "success": false, "error": { "code": "...", "message": "..." } }`
-3. **编辑交互**: Modal 弹窗
-4. **新建交互**: Modal 弹窗（与编辑共用组件）
-5. **状态处理**: Spinner loading + Toast 错误通知
-6. **日期格式化**: 相对时间（"刚刚"/"5分钟前"/"X天前"）
-7. **样式方案**: 纯 CSS / CSS Modules
-
-### Next Steps
-
-1. 完成 `writing-plans` skill 执行，创建实施计划文档
-2. 调用 `superpowers:subagent-driven-development` 执行计划
-3. 实现后端 Spring Boot REST API
-4. 实现前端 React + TypeScript 应用
-5. 验证并合并到 master
-
-### Relevant Files
-
-| 文件 | 状态 |
-|------|------|
-| `openspec/changes/todo-list-mvp/proposal.md` | ✅ |
-| `openspec/changes/todo-list-mvp/design.md` | ✅ Updated |
-| `openspec/changes/todo-list-mvp/specs/todo-api/spec.md` | ✅ Updated |
-| `openspec/changes/todo-list-mvp/specs/todo-frontend/spec.md` | ✅ Updated |
-| `openspec/changes/todo-list-mvp/tasks.md` | ✅ |
-| `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` | ✅ Created |
-| `docs/superpowers/plans/` | 🟡 In Progress |
+本文档完整记录了从需求提出到代码实现的每一步，展示 AI 辅助开发的标准化流程。
 
 ---
 
-## Session Summary (2026-04-10) - Previous Attempt
+## 技术栈
 
-**Session ID:** `ses_new_20260410`  
-**Date:** 2026-04-10  
-**Status:** 🟡 In Progress
-
-### Session Goal
-
-根据 `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` 生成实现计划。
-
-### Actions Performed
-
-1. **项目状态分析**
-   - 检查项目结构，发现已有 `openspec/changes/todo-list-mvp/` 变更
-   - 查看 `proposal.md`, `design.md`, `tasks.md` - 所有文档已存在且完整
-   - 查看 `specs/todo-frontend/spec.md`, `specs/todo-api/spec.md`, `specs/todo-management/spec.md` - 详细规范已就绪
-
-2. **读取设计文档**
-   - 完整阅读 `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` (351行)
-   - 设计文档包含：技术栈、后端设计、API 端点、前端设计、UI/UX、实现任务清单
-
-3. **准备生成 Plan**
-   - 调用 `writing-plans` skill
-   - 创建 `docs/superpowers/plans/` 目录
-   - 准备写入 plan 文件（工具调用被中断）
-
-### Current Task
-
-**Pending:** 完成 `writing-plans` skill 执行，将实现计划写入 `docs/superpowers/plans/2026-04-10-todo-list-mvp-plan.md`
+| 层级 | 技术选型 | 说明 |
+|------|----------|------|
+| 前端 | React 19 + TypeScript + Vite | 快速开发，现代化工具链 |
+| 后端 | Spring Boot 3.x + Java 17 | 成熟稳定，生态完善 |
+| 数据库 | H2 内存数据库 | 零配置，适合 MVP |
+| 状态管理 | React Context + useReducer | 轻量级全局状态 |
+| 样式方案 | CSS Modules | 模块化样式隔离 |
+| API | RESTful JSON | 统一响应格式 |
 
 ---
 
-## Previous Session (2026-04-09)
-
-**Session ID:** `ses_28d680b96ffevuy6fYaH5Pt3oK`  
-**Date:** 2026-04-09  
-**Status:** ✅ Completed
-
----
-
-## Goal
-
-用户想要创建一个 Todo List 全栈应用 MVP，实现从设计到代码的完整开发流程。具体包括：
-1. 使用 openspec 系统创建变更提案
-2. 使用 brainstorming skill 进行深度设计验证
-3. 使用 writing-plans skill 生成实现计划
-4. 使用 executing-plans skill 执行计划
-5. 最终合并到 master 分支
-
-## Instructions
-
-- 不要写代码，先进行深度设计验证
-- 使用 brainstorming skill 基于 openspec 文档做设计验证
-- 设计验证通过后再执行实现
-- 使用 superpowers 工作流执行计划
-- 最终将 feature 分支合并到 master
-
-## Discoveries
-
-**设计决策汇总（最终 7 项）：**
-1. API 响应格式：统一 wrapper `{success, data/error}`
-2. CORS：可切换配置（开发允许所有，生产限制）
-3. 删除策略：硬删除（最终决定，非软删除）
-4. 编辑交互：弹窗编辑（Modal）
-5. 状态切换：乐观更新（即时反馈）
-6. 错误响应：统一格式 `{success: false, error: {code, message}}`
-7. CSS 方案：CSS Modules
-
-**技术栈：**
-- 后端：Spring Boot + H2 + JPA
-- 前端：React 19 + TypeScript + Vite + Axios
-- 状态管理：React Context + useReducer
-
-## Accomplished
-
-### OpenSpec 变更创建（todo-list-mvp）
-- `openspec/changes/todo-list-mvp/proposal.md` ✅
-- `openspec/changes/todo-list-mvp/design.md` ✅ 更新了 11 项设计决策
-- `openspec/changes/todo-list-mvp/specs/todo-management/spec.md` ✅
-- `openspec/changes/todo-list-mvp/specs/todo-api/spec.md` ✅ 添加统一响应格式
-- `openspec/changes/todo-list-mvp/specs/todo-frontend/spec.md` ✅ 添加 Modal/Toast/Loading
-- `openspec/changes/todo-list-mvp/tasks.md` ✅ 43 个任务
-
-### superpowers 设计文档
-- `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` ✅ 已提交
-
-### 设计验证（brainstorming）
-- 完成 7 项设计决策确认
-- 文档已更新以反映决策
-
-## Remaining Tasks
-
-- [ ] 完成 `writing-plans` skill 执行，创建实施计划
-- [ ] 执行实施计划
-- [ ] 验证并合并到 master
-
-## Relevant files / directories
-
-**主要文件：**
-
-| 文件 | 状态 |
-|------|------|
-| `openspec/changes/todo-list-mvp/` - OpenSpec 变更 | ✅ Complete |
-| `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` | ✅ Created |
-| `docs/superpowers/plans/` - 实施计划 | 🟡 Pending |
-
----
-
-# Chat Transcript
-
-## 2026-04-09 Session (Design Validation)
-
----
-
-### [user] 创建一个 Todo List 全栈应用，SpringBoot 后端 + React 前端
-
----
-
-### [assistant] 2026-04-09
-
-用户想要创建一个 Todo List 全栈应用。让我先了解需求细节。
-
-**初步需求：**
-- 后端：SpringBoot REST API + H2 内存数据库
-- 前端：React 19 + TypeScript + Vite
-- Todo 字段：id、title、description、completed、createdAt
-- CRUD 接口：GET/POST/PUT/DELETE /api/todos
-- 页面：列表展示、新增、编辑、切换完成状态、删除
-- MVP 最小闭环，不需要用户认证
-
-这是一个完整的全栈 MVP 项目。让我为这个项目创建一个 OpenSpec 变更提案。
-
----
-
-### [assistant] 2026-04-09
-
-## 📋 需求确认
+## 开发工作流全览
 
 ```
-MVP 规格已经非常清晰：
-
-┌─────────────────┐      ┌──────────────────┐
-│   React 19      │      │   Spring Boot    │
-│   + TypeScript  │◄────►│   + H2           │
-│   + Vite        │ REST │   REST API       │
-│   (Frontend)    │      │   (Backend)      │
-└─────────────────┘      └──────────────────┘
+用户需求
+  │
+  ▼
+┌─────────────────────────────────────────────┐
+│  Step 1: OpenSpec 创建变更提案               │
+│  openspec new change "todo-list-mvp"        │
+│  → proposal.md / design.md / specs/ / tasks │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│  Step 2: Brainstorming Skill 深度设计验证    │
+│  逐项确认设计决策，消除歧义                   │
+│  → 7 项设计决策确认，文档同步更新            │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│  Step 3: 转换为 Superpowers 设计文档         │
+│  OpenSpec → docs/superpowers/specs/         │
+│  → 结构化设计文档，可直接驱动实现            │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│  Step 4: Writing-Plans Skill 生成实施计划    │
+│  → 13 个 Task，5 个 Chunk，每步含验证命令   │
+└──────────────────┬──────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────┐
+│  Step 5: Executing-Plans / Subagent 执行计划 │
+│  → 按计划逐步实现，自动化测试验证            │
+└─────────────────────────────────────────────┘
 ```
 
-| 字段 | 类型 | 说明 |
-|------|------|------|
-| id | Long | 主键自增 |
-| title | String | 标题（必填） |
-| description | String | 描述（可选） |
-| completed | Boolean | 完成状态 |
-| createdAt | LocalDateTime | 创建时间 |
+---
+
+## Step 1: OpenSpec 创建变更提案
+
+> **触发方式：** 用户描述需求 → AI 使用 `openspec new change` 创建结构化变更
+
+用户提出需求：
+
+> "创建一个 Todo List 全栈应用，SpringBoot 后端 + React 前端"
+
+AI 执行 `openspec new change "todo-list-mvp"`，自动生成以下文档：
+
+```
+openspec/changes/todo-list-mvp/
+├── proposal.md                        # 提案：Why / What / Impact
+├── design.md                          # 技术设计：架构、决策、风险
+├── tasks.md                           # 实施清单：5 阶段 22 个任务
+└── specs/
+    ├── todo-management/spec.md        # 业务规格：Todo 实体模型、CRUD 操作
+    ├── todo-api/spec.md               # API 规格：REST 接口定义与场景
+    └── todo-frontend/spec.md          # 前端规格：UI 组件与交互需求
+```
+
+**关键产出：**
+- 明确了 Todo 实体字段：id / title / description / completed / createdAt
+- 定义了 5 个 REST 端点：GET / POST / PUT / DELETE / PATCH
+- 规划了 6 个前端组件：TodoList / TodoItem / TodoModal / Toast / Header / App
+- 拆分了 22 个可检核的实施任务
 
 ---
 
-### [user] 使用 OpenSpec 来管理这个项目
+## Step 2: Brainstorming Skill 深度设计验证
+
+> **触发方式：** 用户要求 "先不要写代码，做一次深度设计验证" → AI 加载 `brainstorming` skill
+
+AI 基于 OpenSpec 文档识别出 7 个需要用户确认的设计决策，逐项提问：
+
+| # | 设计问题 | 选项 | 最终决策 |
+|---|----------|------|----------|
+| 1 | API 成功响应格式 | 直接返回 / Wrapper | `{"success": true, "data": {...}}` |
+| 2 | API 错误响应格式 | 自定义格式 / Spring 默认 | `{"success": false, "error": {"code": "...", "message": "..."}}` |
+| 3 | 编辑交互模式 | Inline / Modal / 独立页面 | **Modal 弹窗** |
+| 4 | 新建交互方式 | 行内表单 / Modal | **Modal 弹窗**（与编辑共用组件） |
+| 5 | Loading/Error 处理 | Spinner+Toast / Skeleton+Banner | **Spinner + Toast** |
+| 6 | 日期显示格式 | 人类可读 / 相对时间 / ISO | **相对时间**（"刚刚" / "5分钟前"） |
+| 7 | 样式方案 | 纯 CSS / Tailwind / Styled Components | **CSS Modules** |
+
+决策确认后，AI 自动回写 OpenSpec 文档：
+- `specs/todo-api/spec.md` — 补充统一响应格式规范
+- `specs/todo-frontend/spec.md` — 补充 Loading / Toast / Modal / 日期格式化规范
+- `design.md` — 新增第 7-11 条设计决策
 
 ---
 
-### [assistant] 2026-04-09
+## Step 3: 转换为 Superpowers 设计文档
 
-好的，使用 OpenSpec 管理这个项目。
+> **触发方式：** 用户要求 "将 OpenSpec 文档转换为 superpowers 设计文档格式"
 
-首先检查 OpenSpec CLI 是否可用，然后创建变更：
+AI 将分散在多个 OpenSpec 文件中的信息整合为一份结构化设计文档：
+
+**输出：** `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md`
+
+文档结构：
+1. **概述** — 项目目标、技术栈、目录结构
+2. **后端设计** — 实体定义、API 端点、统一响应格式、错误码、CORS
+3. **前端设计** — 状态管理（Context + useReducer）、API 服务层、组件树、相对时间格式化、Toast
+4. **UI/UX 设计** — 页面布局 ASCII 图、Modal 布局、样式变量
+5. **实现任务清单** — 后端 8 个任务 + 前端 13 个任务（含依赖关系）
+6. **风险与缓解** — H2 数据丢失、无离线支持等已知风险
+
+---
+
+## Step 4: Writing-Plans Skill 生成实施计划
+
+> **触发方式：** 用户要求 "写一个实施计划" → AI 加载 `writing-plans` skill
+
+AI 基于设计文档生成可执行的分步计划：
+
+**输出：** `docs/superpowers/plans/2026-04-09-todo-list-mvp-plan.md`
+
+| Chunk | 阶段 | 包含 Task | 文件数 |
+|-------|------|-----------|--------|
+| 1 | Backend 项目初始化 + Entity | Task 1-2 | 8 |
+| 2 | Backend API 实现 | Task 3-5 | 9 |
+| 3 | Frontend 项目初始化 | Task 6 | 6 |
+| 4 | Frontend 组件实现 | Task 7-11 | 10 |
+| 5 | 样式集成 + 端到端验证 | Task 12-13 | 4 |
+
+计划特点：
+- 每个 Task 拆分为具体的 Step，含完整代码和文件路径
+- 每个 Chunk 结尾有 `git commit` 检查点
+- 包含单元测试代码（TodoTest / ApiResponseTest / TodoServiceTest / TodoControllerTest）
+- 包含验证命令（`mvnw test` / `npm run build` / `curl` 测试）
+
+---
+
+## Step 5: 执行实施计划
+
+> **触发方式：** 使用 `executing-plans` 或 `subagent-driven-development` skill
+
+**当前状态：** 待执行
+
+计划执行时，AI 将：
+1. 按 Chunk 顺序逐步实现
+2. 每个 Step 完成后运行验证命令
+3. 每个 Chunk 完成后提交 git commit
+4. 全部完成后进行端到端测试
+
+---
+
+## 项目结构（目标）
+
+```
+ToDoList/
+├── todo-backend/                  # Spring Boot 后端
+│   ├── pom.xml
+│   └── src/main/java/com/example/todo/
+│       ├── TodoApplication.java
+│       ├── config/CorsConfig.java
+│       ├── entity/Todo.java
+│       ├── repository/TodoRepository.java
+│       ├── service/TodoService.java
+│       ├── controller/TodoController.java
+│       ├── dto/
+│       │   ├── ApiResponse.java
+│       │   └── ErrorResponse.java
+│       └── exception/
+│           ├── TodoNotFoundException.java
+│           └── GlobalExceptionHandler.java
+│
+├── todo-frontend/                 # React 前端
+│   ├── vite.config.ts
+│   └── src/
+│       ├── types/todo.ts
+│       ├── services/todoApi.ts
+│       ├── utils/formatDate.ts
+│       ├── context/TodoContext.tsx
+│       ├── components/
+│       │   ├── Header.tsx
+│       │   ├── TodoList.tsx
+│       │   ├── TodoItem.tsx
+│       │   ├── TodoModal.tsx
+│       │   └── Toast.tsx
+│       ├── App.tsx
+│       └── main.tsx
+│
+├── openspec/                      # OpenSpec 变更文档
+│   └── changes/todo-list-mvp/
+│       ├── proposal.md
+│       ├── design.md
+│       ├── tasks.md
+│       └── specs/
+│
+└── docs/superpowers/              # Superpowers 工作流文档
+    ├── specs/                     # 设计文档
+    └── plans/                     # 实施计划
+```
+
+---
+
+## 快速启动
 
 ```bash
-openspec new change "todo-list-mvp"
-```
+# 启动后端（端口 8080）
+cd todo-backend && ./mvnw spring-boot:run
 
-变更将包含：
-- `proposal.md` - 提案文档
-- `design.md` - 技术设计
-- `specs/` - 详细规格
-- `tasks.md` - 实施任务
+# 启动前端（端口 5173，代理 /api → 8080）
+cd todo-frontend && npm install && npm run dev
+```
 
 ---
 
-### [assistant] 2026-04-09
-
-## ✅ OpenSpec 提案已完成
-
-**Change**: `todo-list-mvp`  
-**位置**: `openspec/changes/todo-list-mvp/`
-
-### 已创建文档
+## 相关文档
 
 | 文档 | 路径 | 说明 |
 |------|------|------|
-| `proposal.md` | 根提案 | Why/What/Impact |
-| `design.md` | 技术设计 | 架构、决策、风险 |
-| `specs/todo-management/spec.md` | 业务规格 | Todo 实体模型、CRUD 操作 |
-| `specs/todo-api/spec.md` | API 规格 | REST 接口定义与场景 |
-| `specs/todo-frontend/spec.md` | 前端规格 | UI 组件与交互需求 |
-| `tasks.md` | 实施清单 | 5 个阶段、22 个可检核任务 |
-
-### 实施路径
-
-```
-1. Backend Setup     → Spring Boot + H2 + CORS
-2. Backend API       → 6 个 REST 端点 + 异常处理
-3. Frontend Setup    → Vite + React 19 + TypeScript
-4. Frontend Components → 6 个组件 + Context 状态
-5. Verification     → API 测试 + 完整 CRUD 验证
-```
-
----
-
-### [user] 先不要写代码。先加载 superpowers 的 brainstorming skill，基于 openspec 文档做一次深度设计验证。
-
----
-
-### [assistant] 2026-04-09
-
-使用 `brainstorming` skill 进行深度设计验证。
-
-加载 skill 后，基于 OpenSpec 文档进行逐项验证。
-
----
-
-### [assistant] 2026-04-09
-
-## 🔍 深度设计验证
-
-基于 OpenSpec 文档，我提出 7 个需要确认的设计决策：
-
-| # | 问题 | 选项 |
-|---|------|------|
-| 1 | API 成功响应格式 | A: 直接返回 / B: Wrapper `{success, data}` |
-| 2 | API 错误响应格式 | A: `{success: false, error: {...}}` / B: Spring 默认格式 |
-| 3 | 编辑交互模式 | A: Inline / B: Modal / C: 独立页面 |
-| 4 | 新建交互方式 | A: 行内表单 / B: Modal |
-| 5 | Loading/Error 处理 | A: Spinner+Toast / B: Skeleton+Banner |
-| 6 | 日期显示格式 | A: 人类可读 / B: 相对时间 / C: ISO |
-| 7 | 样式方案 | A: 纯 CSS / B: Tailwind / C: Styled Components |
-
-用户逐项选择，确认了所有决策。
-
----
-
-### [user] 7 个问题都回答 B
-
----
-
-### [assistant] 2026-04-09
-
-好的，所有 7 项设计决策已确认为 **B 方案**：
-
-| # | 决策 | 选择 |
-|---|------|------|
-| 1 | API 成功响应格式 | `{"success": true, "data": {...}}` |
-| 2 | API 错误响应格式 | `{"success": false, "error": {"code": "...", "message": "..."}}` |
-| 3 | 编辑交互模式 | **Modal 弹窗** |
-| 4 | 新建交互方式 | **Modal 弹窗**（与编辑共用） |
-| 5 | Loading/Error 处理 | **Spinner + Toast** |
-| 6 | 日期显示格式 | **相对时间**（"5分钟前"） |
-| 7 | 样式方案 | **纯 CSS / CSS Modules** |
-
----
-
-### [assistant] 2026-04-09
-
-## ✅ 设计验证完成
-
-### 已更新文档
-
-| 文档 | 更新内容 |
-|------|----------|
-| `specs/todo-api/spec.md` | 添加统一响应格式规范 |
-| `specs/todo-frontend/spec.md` | 添加 Loading/Toast/Modal/日期格式化规范 |
-| `design.md` | 新增第 7-11 条设计决策 |
-
-### 下一步
-
-运行 `/opsx-apply` 开始实施，或继续完善设计文档。
-
----
-
-### [user] 将 OpenSpec 文档转换为 superpowers 设计文档格式
-
----
-
-### [assistant] 2026-04-09
-
-创建 `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md`：
-
-```markdown
-# Todo List MVP 设计文档
-
-## 1. 概述
-### 1.1 项目目标
-### 1.2 技术栈
-### 1.3 项目结构
-
-## 2. 后端设计
-### 2.1 Todo 实体
-### 2.2 API 端点
-### 2.3 统一响应格式
-### 2.4 错误码定义
-### 2.5 CORS 配置
-
-## 3. 前端设计
-### 3.1 状态管理
-### 3.2 API 服务层
-### 3.3 组件结构
-### 3.4 相对时间格式化
-### 3.5 Toast 通知
-
-## 4. UI/UX 设计
-### 4.1 页面布局
-### 4.2 Modal 布局
-### 4.3 样式方案
-
-## 5. 实现任务清单
-
-## 6. 风险与缓解
-```
-
-文档已提交至 git。
-
----
-
-### [user] 写一个实施计划
-
----
-
-### [assistant] 2026-04-09
-
-加载 `writing-plans` skill，准备创建实施计划。
-
-创建 `docs/superpowers/plans/2026-04-10-todo-list-mvp-plan.md`：
-
-**后端任务 (Phase 1-2):**
-- Task 1: Spring Boot 项目结构 + pom.xml
-- Task 2: Todo Entity + Repository
-- Task 3: DTOs + GlobalExceptionHandler
-- Task 4: TodoService
-- Task 5: TodoController
-
-**前端任务 (Phase 3-4):**
-- Task 6: Vite 项目初始化
-- Task 7: TodoContext
-- Task 8: Toast Component
-- Task 9: TodoModal Component
-- Task 10: TodoItem Component
-- Task 11: TodoList Component
-- Task 12: App + Styles
-
-**验证 (Phase 5):**
-- Task 13: 端到端测试
-
----
-
-### [user] 总结当前 session 的聊天记录，讲内容插入到 readme.md的最前面
-
----
-
-### [assistant] 2026-04-10
-
-创建 Session Summary 并插入 README.md 最前面。
-
----
-
-*注：此为当前 session 总结，详细的完整聊天记录请参考上方内容。*
+| OpenSpec 提案 | `openspec/changes/todo-list-mvp/proposal.md` | 项目背景与目标 |
+| 技术设计 | `openspec/changes/todo-list-mvp/design.md` | 架构决策（含 11 条设计决策） |
+| API 规格 | `openspec/changes/todo-list-mvp/specs/todo-api/spec.md` | REST 端点详细定义 |
+| 前端规格 | `openspec/changes/todo-list-mvp/specs/todo-frontend/spec.md` | 组件与交互规范 |
+| 业务规格 | `openspec/changes/todo-list-mvp/specs/todo-management/spec.md` | Todo 实体模型 |
+| 任务清单 | `openspec/changes/todo-list-mvp/tasks.md` | 22 个可检核任务 |
+| 设计文档 | `docs/superpowers/specs/2026-04-09-todo-list-mvp-design.md` | Superpowers 格式设计文档 |
+| 实施计划 | `docs/superpowers/plans/2026-04-09-todo-list-mvp-plan.md` | 13 Task / 5 Chunk 分步计划 |
